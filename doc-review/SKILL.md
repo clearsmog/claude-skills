@@ -1,6 +1,7 @@
 ---
 name: doc-review
-description: Universal file review — auto-detects format and launches appropriate review agents in parallel. Use for quality review of any supported file type (.typ, .md, .py, .tex, .qmd, .d2).
+description: Universal file review — auto-detects format and launches appropriate review agents in parallel. Use for quality review of any supported file type (.typ, .md, .tex, .qmd, .d2).
+disable-model-invocation: true
 argument-hint: "[filename]"
 allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash", "Agent"]
 context: fork
@@ -9,7 +10,7 @@ background: false
 
 # Universal Review
 
-Auto-detect file format and launch the right review agents in parallel. Read-only — no fixes applied.
+Auto-detect file format and launch the right review agents in parallel. No fixes are applied to the file under review; the only writes are the reports in `quality_reports/` and temp renders. For a `.py` file, use `/code-review`.
 
 ## Format Detection
 
@@ -17,7 +18,6 @@ Determine file type from extension:
 - `.tex` → Beamer LaTeX slides
 - `.qmd` → Quarto RevealJS slides
 - `.typ` → Typst document (slides, docs, guides, CVs)
-- `.py` → Python script
 - `.md` → Markdown
 - `.d2` → D2 diagram source (the `diagram` skill)
 
@@ -49,7 +49,6 @@ Then detect two things from content, for every prose format:
 | `.typ`, `.md`, `.tex`, `.qmd` | + domain-reviewer | If substance detected |
 | `.typ`, `.md`, `.tex` | + diagram-reviewer | If diagrams detected |
 | `.d2` | diagram-reviewer | Always |
-| `.py` | general-purpose subagent with a Python code-review brief | Always |
 
 Each agent's report is saved under `quality_reports/`, where `<name>` is the file name
 without its extension:
@@ -62,7 +61,6 @@ without its extension:
 | pedagogy-reviewer | `<name>_pedagogy_report.md` |
 | domain-reviewer | `<name>_substance_review.md` |
 | diagram-reviewer | `<name>_diagram_review.md` |
-| general-purpose (`.py`) | `<name>_code_review.md` |
 
 ## Rendering for the diagram reviewer
 
@@ -124,5 +122,5 @@ Use the severity definitions and verdict rules in `${CLAUDE_SKILL_DIR}/../typst/
 
 ## Important
 
-- This is a **read-only** review — no fixes applied. The only files written are the reports and temp renders
+- The reviewed file is never changed — no fixes applied. The only files written are the reports and temp renders
 - For format-specific deep review, use the individual agents directly

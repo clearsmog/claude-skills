@@ -20,3 +20,9 @@ Read by the wayback skill when a result looks wrong (missing captures, odd text,
 - Useless for login-gated pages.
 - `save` uses unauthenticated Save Page Now: 10–60 s per page, throttled after a burst. Sites that block the crawler return 520/523; the script then prints the latest existing capture and warns `no new capture was made`, so check that warning before citing the timestamp as "today". Login-gated pages save as a login wall.
 
+## Cache timings and measurements
+
+- Listings are cached on disk for 30 min, so the second lookup of the same URL is instant. Common Crawl lookups in a crawl that ended over 30 days ago are cached for good, since that index no longer changes: a `--from 2025` rerun went from 23 s to 0.1 s. A default cold run takes ~15–40 s depending on the network, most of it Common Crawl.
+- Narrowing `--source` can miss captures: on osttra.com, only Common Crawl had the page after June 2026.
+- Template filter: on osttra.com (36 captures) `history` dropped 72 of 244 body lines (30%) as template.
+- Body extraction: measured on osttra.com (36 captures, Arquivo.pt), raw mode = 624 lines of diff; body mode + template filter = 26 lines and exactly one real change (a homepage copy rewrite).

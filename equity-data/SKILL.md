@@ -2,15 +2,12 @@
 name: equity-data
 description: >-
   Pull primary-source data on listed companies from free sources - US issuers through SEC
-  EDGAR's APIs (10-K/10-Q/8-K/proxy text, full-text search across all filings since 2001,
-  XBRL financials), China A-shares through AkShare (daily prices, income/balance/cash-flow
-  statements, financial ratios, 巨潮 cninfo announcements and annual reports, 龙虎榜,
-  margin balances). Use whenever a task needs a public company's filings, reported
-  financials, risk factors, segment data, exec comp, price history or "which companies
-  mention X" - for valuation, job/employer research or coursework - instead of scraping
-  finance sites. 中文说法 — "查 10-K", "看财报原文", "SEC 文件", "招股书", "全文本搜索公告",
-  "A股行情", "利润表", "年报", "巨潮公告", "龙虎榜", "融资融券". Not for UK companies
-  (companies-house MCP) or trading advice.
+  EDGAR (filing text, full-text search, XBRL financials), China A-shares through AkShare
+  (prices, statements, 巨潮 announcements). Use whenever a
+  task needs a public company's filings, reported financials, risk factors, segment data, exec
+  comp, price history or "which companies mention X", instead of scraping finance sites. 中文说法 —
+  "查 10-K", "看财报原文", "SEC 文件", "招股书", "全文本搜索公告", "A股行情", "利润表", "年报",
+  "巨潮公告", "龙虎榜", "融资融券". Not for UK companies (companies-house MCP) or trading advice.
 ---
 # Listed-company data
 

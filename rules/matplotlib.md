@@ -10,7 +10,7 @@ paths:
 ---
 # Matplotlib Chart Quality
 
-## qk Style (MANDATORY for all plots)
+## qk Style (all plots)
 - Always apply before plotting: `plt.style.use('qk')` or `from qk_style import use; use()`
 - Style source: ~/Developer/Typst-PDF/MatplotlibStyle/ (Tailwind CSS palette). `qk_style` and `qk_plotnine` are plain modules there, not an installed package, so the import fails in a project venv until that directory is on `PYTHONPATH`; the working command is in the typst skill's `references/tool-routing.md`, "qk Plot Style". `plt.style.use('qk')` needs no path (rcParams only, no helpers)
 - Named colors: `from qk_style import QK_COLORS, CYCLE, CYCLE_CB, CYCLE_LIGHT, CYCLE_BAR` — use `CYCLE[:n]` for explicit bar/histogram colors
@@ -93,7 +93,7 @@ Charts inside a Typst document follow the typst skill's `references/tool-routing
 - Light fill variants (LIGHT_BLUE=#e3f2fd, LIGHT_GREEN=#e8f5e9, LIGHT_RED=#ffebee) need dark text, not white.
 
 ## Figure Margins and Clipping
-- ALWAYS use `pad_inches >= 0.3` in savefig() — prevents edge clipping of labels/arrows
+- Use `pad_inches >= 0.3` in savefig(): smaller values clip the edges of labels/arrows
 - For diagrams with `ax.axis("off")`: use `fig.subplots_adjust(left=0.02, right=0.98)` instead of tight_layout()
 - `tight_layout()` + `bbox_inches="tight"` clips arrows and annotations near figure edges
 - Expand axis limits 0.5 units beyond outermost elements to prevent label truncation

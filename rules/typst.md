@@ -8,7 +8,7 @@ paths:
 
 When creating or substantially editing a `.typ` document, add visuals where the content clearly benefits, without waiting to be asked. Skip this for quick edits (fewer than 15 lines changed), when the document already has suitable visuals, or when the user asked for text only.
 
-- **Diagrams**: flowcharts, trees, ER and state diagrams with at most about 10 nodes, one actor and no forced crossings: fletcher. Small sequence diagrams: chronos. Gantt: timeliney. Timelines: herodot. Anything larger, multi-party (sequence, swimlane, lifecycle), causal/event networks or state machines with many edges: the `diagram` skill (D2 to SVG, `.d2` source kept beside the `.typ`, embedded with `image("fig.light.svg")`). NEVER Mermaid, Python (graphviz, matplotlib) or raster tools for diagrams.
+- **Diagrams**: flowcharts, trees, ER and state diagrams with at most about 10 nodes, one actor and no forced crossings: fletcher. Small sequence diagrams: chronos. Gantt: timeliney. Timelines: herodot. Anything larger, multi-party (sequence, swimlane, lifecycle), causal/event networks or state machines with many edges: the `diagram` skill (D2 to SVG, `.d2` source kept beside the `.typ`, embedded with `image("fig.light.svg")`). Don't use Mermaid, Python (graphviz, matplotlib) or raster tools for diagrams.
 - **Charts**: Lilaq by default (line, bar, scatter, box, violin, heatmap, contour, subplots, dual axes, all native Typst). cetz-plot only for a very simple chart where Lilaq is more than needed (rare). Python SVG only for kde plots, pair plots, faceted grammar (plotnine), or when a Python data pipeline already exists. For a chart in a Typst document the qk style below (Lilaq with `qk-lilaq-theme`, `qk_style` on the Python side) overrides the `dataviz` skill's palette and fonts; use `dataviz` only for its advice on chart form, labelling and accessibility.
 - **Photos and logos that already exist**: invoke `/image-search "query" --typst` (add `--logo` for a company or brand mark).
 - **Mind maps, concept maps**: invoke `/mindmap "topic" --typst`.
@@ -51,7 +51,7 @@ The detailed source is the typst skill's `references/tool-routing.md` (`skills/t
 
 ### Image Width
 - Default to `width: 100%` for full-width charts
-- Images with height/width ratio > 0.6 MUST use width >= 95% — tall images at lower % become tiny
+- Images with height/width ratio > 0.6 need width >= 95%: tall images at lower % become tiny
 - Never use width < 80% for data charts — excessive whitespace around small charts
 
 ### Font Sizes for Print Readability
@@ -59,7 +59,7 @@ The detailed source is the typst skill's `references/tool-routing.md` (`skills/t
 - Labels in diagrams/zones: match surrounding text size, minimum 8.5pt
 
 ### Content Overflow Prevention
-- Typst SILENTLY truncates overflowing content — no warnings, no errors
+- Typst truncates overflowing content silently, with no warning or error
 - After compiling, always check that all text is visible, especially in:
   - Multi-column layouts with `grid(columns: ...)`
   - Constrained `block()` elements

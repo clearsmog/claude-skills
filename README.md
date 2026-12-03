@@ -137,8 +137,8 @@ Can Typst draw it natively?            ->  Typst (tables, boxes, fletcher flowch
 Structured diagram, 10 nodes or fewer? ->  fletcher, chronos, timeliney
 Bigger, multi-party or a network?      ->  /diagram (D2 SVG)
 Most charts?                           ->  lilaq (native Typst, font-matched)
-Simple chart (< 3 series)?             ->  cetz-plot
-Complex or Python data pipeline?       ->  matplotlib
+Very simple chart (rare)?              ->  cetz-plot
+kde, pair, faceted, Python pipeline?   ->  matplotlib / plotnine
 Real photo or logo?                    ->  /image-search
 Mind map or concept tree?              ->  /mindmap
 ```

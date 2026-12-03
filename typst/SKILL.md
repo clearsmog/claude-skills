@@ -52,14 +52,7 @@ User request → scan for keywords:
 
 ## Visual Tool Routing
 
-Add a visual wherever it makes the content clearer, without waiting to be asked. Read `references/tool-routing.md` before adding any visual: it has the size limits, the content-pattern table, examples, and the cases where no visual should be added.
-
-Priority order:
-
-- Diagrams: native Typst (fletcher, chronos, timeliney, herodot) up to about 10 nodes and one actor; the `diagram` skill (D2) for larger, multi-party or network diagrams. Never Mermaid, Python or raster tools.
-- Charts: lilaq by default; cetz-plot only for very simple ones; Python SVG (matplotlib/seaborn/plotnine) only for kde, pair or faceted plots, or an existing Python pipeline.
-- Photos and logos: `/image-search`. Mind maps: `/mindmap`.
-- Conceptual illustrations, metaphors, cover art, a photo no library has: `/grok-media image --prompt "..." --aspect 16:9 --out assets`, then embed the path. Diagrams and charts stay native Typst; technical cutaways: suggest an `anatomy` figure and wait for a yes.
+Add a visual wherever it makes the content clearer, without waiting to be asked; before adding one, read `references/tool-routing.md` (size limits, routing by content type, content patterns, and when not to add one).
 
 ## Proactive Behaviors
 

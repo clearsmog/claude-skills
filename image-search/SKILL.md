@@ -1,6 +1,6 @@
 ---
 name: image-search
-description: Search the web for images (photos, logos, icons, stock) and download them with Typst embedding code. Use when a document needs a real photo, a company logo, an icon, or a licence-clear stock image. 中文说法 — "找张图", "搜图片", "配图", "这个图哪来的", "下载图片".
+description: Search the web for images (photos, logos, icons, stock) and download them with Typst embedding code. Use when a document needs a real photo, a company logo, an icon, or a licence-clear stock image. 中文说法 — "找张图", "搜图片", "配图", "这个图哪来的", "下载图片". Not for pictures that must be invented (grok-media).
 allowed-tools: Bash, Read
 argument-hint: <query> [--logo|--icon|--stock] [--engine <name>] [-n 1] [--aspect 16:9 --crop]
 ---
@@ -78,3 +78,7 @@ Defaults keep documents small: 1600 px wide, JPEG q88, target ≤2.5 MB. Use `--
 - Unsplash: the API terms require hotlinking the returned URL, crediting the photographer and Unsplash, and pinging the download endpoint — the script saves a local copy for convenience, so treat Unsplash output as internal-review-only unless you add the credit line.
 - Logo.dev/favicon marks: trademarks of their owners; use for identification, not decoration.
 - Web images with `unknown (web image)`: check before publishing anything external.
+
+## Tests
+
+`uv run --offline --script ${CLAUDE_SKILL_DIR}/scripts/test_image_search.py` (offline, no API calls).

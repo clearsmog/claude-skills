@@ -1,6 +1,7 @@
 ---
 name: verify
-description: Verify that changed work actually runs and renders before a commit or before calling a task done. Compiles .typ/.qmd/.py/.R, runs the project's tests and build, and click-tests frontend changes in Chrome. Use before committing, when asked to verify or check work, or when finishing any change to compilable or visual files. 中文说法 — "检查一下能不能跑", "验证渲染", "提交前确认", "这个改动真的能跑".
+description: >-
+  Prove a change works before calling it done or committing: compile .typ/.qmd/.py/.R, run the project's tests and build, look at rendered pages, click-test frontend changes in Chrome. Use right after you finish editing any compilable or visual file (Typst, Quarto, Python, R, HTML/TSX/CSS, Markdown with images, xlsx), before a commit, and when asked to verify or check work. 中文说法 — "检查一下能不能跑", "验证渲染", "提交前确认", "这个改动真的能跑". Not for quality or style review (/doc-review).
 allowed-tools: ["Read", "Bash", "Glob", "Grep", "Skill"]
 ---
 
@@ -11,6 +12,8 @@ Prove the change works. A passing type-check is not proof.
 ## 1. Find what changed
 
 In a git repo: `git diff --name-only HEAD` plus `git diff --name-only --cached`, plus untracked files from `git status --porcelain`. Outside git, verify the files touched in this session.
+
+**Done when:** you have the list of changed files.
 
 ## 2. Check each file type
 
@@ -26,6 +29,11 @@ In a git repo: `git diff --name-only HEAD` plus `git diff --name-only --cached`,
 
 Use the project's own commands when it defines them (`package.json` scripts, `Makefile`, `justfile`, `pyproject.toml`), in preference to the defaults above.
 
+**Done when:** every changed file has had its check run, or is marked skipped with the reason.
+
 ## 3. Report
 
 One line per check: what ran and whether it passed. On a failure, show the relevant output and do not commit. Fix it, or stop and say what is broken. Never report a check as passed when it was skipped; say it was skipped and why.
+
+**Done when:** every check has one line (passed, failed with its output, or skipped with
+the reason), and nothing failing was committed.

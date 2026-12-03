@@ -38,9 +38,9 @@ Teaching material (lectures, slides, study guides): first read the project's kno
 
 ---
 
-## WHEN TO PAUSE (the ONLY case)
+## When to pause
 
-Request is genuinely ambiguous AND no project context to disambiguate:
+Pause only when the request is genuinely ambiguous and there is no project context to disambiguate:
 - No sibling `.typ` files, no PDFs, no clear topic in the prompt
 - Example: user says "make something" with zero context
 
@@ -50,7 +50,7 @@ For everything else — proceed without asking. Template auto-selection is corre
 
 ---
 
-## PIPELINE
+## Pipeline
 
 ### Phase 0: Auto-Discover
 
@@ -68,6 +68,9 @@ Run these before drafting, without stopping to confirm:
    - Only inherit from files that use `@local/qk` presets; ignore raw inline styles
 5. **Build context**: materials found, template chosen, style detected
 
+**Done when:** the materials found, the document type, the template and the inherited style
+(or "none") are all known.
+
 ### Phase 1: Draft (autonomous — full document at once)
 
 - Always import `@local/qk:2.2.0` and set smart defaults
@@ -77,11 +80,14 @@ Run these before drafting, without stopping to confirm:
   - Actionable advice → `#tip[...]`
   - Common mistake → `#trap[...]`
   - Memory aid → `#memorize[...]`
-- **Visuals**: add them as content is drafted, routed per the typst skill's `references/tool-routing.md` (the single source: routing tables, content patterns, and when not to add one; the skill's "Visual Tool Routing" section is the short version).
+- **Visuals**: add them as content is drafted, routed per the typst skill's `references/tool-routing.md` (the single source: routing tables, content patterns, and when not to add one).
 - Always add `alt:` text on all images
 - Always `#set figure(placement: auto)`
 - Write COMPLETE `.typ` file — not batches
 - For large docs (>30 pages): write in sections but don't pause between them
+
+**Done when:** the complete `.typ` file is on disk, imports `@local/qk:2.2.0`, and every
+image has `alt:` text.
 
 ### Phase 2: Verify + Auto-Fix (autonomous — max 3 rounds)
 
@@ -102,6 +108,9 @@ Run these before drafting, without stopping to confirm:
 4. **Structural query**: `typst eval --in <file> 'query(heading).len()'` (and `query(figure)`) for heading count, figure count
 5. **If issues found** → fix → re-compile → re-render → re-check
 6. Cap at 3 lightweight fix rounds
+
+**Done when:** the compile exits 0 with no warnings and the sampled pages show none of the
+issues above, or 3 rounds are spent and the remaining issues are listed for the summary.
 
 ### Phase 3: Present (final output to user)
 
@@ -125,6 +134,9 @@ Deliver a summary:
 
 **Next steps:** `/doc-review` for deep audit
 ```
+
+**Done when:** the user has the summary with every row filled, including Compile and
+Visual check.
 
 ---
 

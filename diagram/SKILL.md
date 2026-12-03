@@ -1,7 +1,7 @@
 ---
 name: diagram
 description: >-
-  Draw structural diagrams with D2, rendered in the qk palette to light and dark SVG + PNG (plus PDF/GIF) for Typst, HTML, Markdown or slides: sequence/swimlane lifecycles, flowcharts and decision trees, causal networks, state machines, layered market-structure maps, step-by-step walkthroughs. Use whenever the user asks to "visualize how X works / how A affects B / the steps of X", even without the word "diagram". 中文说法 — "画流程图", "时序图", "泳道图", "生命周期图", "拓扑图", "因果图", "传导链", "状态机", "关系图", "画个图说明". Not for data charts (dataviz), mind maps (/mindmap), dated timelines (Typst herodot/timeliney) or an isometric machine (anatomy).
+  Draw structural diagrams with D2, rendered in the qk palette to light and dark SVG + PNG (plus PDF/GIF) for Typst, HTML, Markdown or slides: sequence/swimlane lifecycles, flowcharts and decision trees, causal networks, state machines, layered market-structure maps, step-by-step walkthroughs. Use whenever the user asks to "visualize how X works / how A affects B / the steps of X", even without the word "diagram". 中文说法 — "画流程图", "时序图", "泳道图", "生命周期图", "拓扑图", "因果图", "传导链", "状态机", "关系图", "画个图说明". Not for mind maps (/mindmap) or an isometric machine (anatomy).
 argument-hint: "<what to draw> [-o outdir]"
 allowed-tools: Read, Write, Edit, Bash
 ---

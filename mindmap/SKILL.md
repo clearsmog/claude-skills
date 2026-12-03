@@ -9,10 +9,11 @@ Generate a mind map image from a topic or plaintext mind map content.
 
 ## Setup (first run only)
 
-If `${CLAUDE_SKILL_DIR}/scripts/node_modules` does not exist, run:
+If `${CLAUDE_SKILL_DIR}/scripts/node_modules` does not exist, install from the committed
+`package-lock.json` (npm is the lockfile owner here, so not `bun install`):
 
 ```bash
-cd ${CLAUDE_SKILL_DIR}/scripts && bun install
+cd ${CLAUDE_SKILL_DIR}/scripts && npm ci
 ```
 
 ## Workflow
@@ -27,7 +28,9 @@ cd ${CLAUDE_SKILL_DIR}/scripts && bun install
 node ${CLAUDE_SKILL_DIR}/scripts/generate_mindmap.mjs -i "<scratchpad>/mindmap-input.txt" -o "<output-path>" [flags...]
 ```
 
-4. **Print the script's stdout** to the user. Open the output file with `open <path>`.
+4. **Print the script's stdout** to the user, then Read the PNG to check it: every node label legible, no branch clipped at the edge.
+
+**Done when:** the output file exists and you have read the rendered image.
 
 ## Plaintext format
 

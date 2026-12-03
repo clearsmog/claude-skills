@@ -1,6 +1,6 @@
 # Visual Tool Routing
 
-This file is the full routing reference for visuals in Typst documents. The summaries in the typst skill's `SKILL.md` and in `rules/typst.md` are short versions of it; when they and this file differ, this file is right.
+This file is the full routing reference for visuals in Typst documents. The summary in `rules/typst.md` is a short version of it, and the typst skill's `SKILL.md` points here; when the summary and this file differ, this file is right.
 
 ## When to Add a Visual
 
